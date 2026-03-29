@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Composables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Composables</h1>
+    <p>Composables are the secret to clean Vue code. Instead of copying and pasting the same logic into 10 different components, you extract that logic into a standard JavaScript function that uses Vue's reactivity (like <code>ref</code> and <code>onMounted</code>). Then, you just import it wherever you need it.</p>
+
+<pre><code>&lt;!-- 1. Create a generic JS file: useMouse.js --&gt;
+// useMouse.js
+import { ref, onMounted, onUnmounted } from 'vue'
+
+export function useMouse() {
+  const x = ref(0)
+  const y = ref(0)
+
+  function update(event) {
+    x.value = event.pageX
+    y.value = event.pageY
+  }
+
+  onMounted(() =&gt; window.addEventListener('mousemove', update))
+  onUnmounted(() =&gt; window.removeEventListener('mousemove', update))
+
+  // Return the reactive variables so components can use them
+  return { x, y }
+}
+
+&lt;!-- 2. Use it in ANY component! --&gt;
+&lt;!-- MyComponent.vue --&gt;
+&lt;script setup&gt;
+import { useMouse } from './useMouse.js'
+
+// Boom! You now have mouse tracking in one line of code.
+const { x, y } = useMouse()
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;Mouse position is at: {{ x }}, {{ y }}&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

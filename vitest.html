@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Vitest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Vitest (Unit Testing)</h1>
+    <p>When your app gets large, you don't want to manually click every button to make sure you didn't break anything. You write automated tests instead. <strong>Vitest</strong> is the official testing framework created by the Vue team.</p>
+    <p>Tests are usually written in a file ending in <code>.spec.js</code> or <code>.test.js</code>.</p>
+
+<pre><code>&lt;!-- Example of testing a simple math function --&gt;
+// math.js
+export function add(a, b) {
+  return a + b
+}
+
+// math.spec.js (The Test File)
+import { describe, it, expect } from 'vitest'
+import { add } from './math.js'
+
+// 'describe' groups your tests together
+describe('Math functions', () =&gt; {
+  
+  // 'it' is the specific test case
+  it('should add two numbers correctly', () =&gt; {
+    const result = add(2, 3)
+    
+    // 'expect' is the assertion (what you expect the outcome to be)
+    expect(result).toBe(5)
+  })
+
+})
+</code></pre>
+
+    <p>To test actual Vue components (checking if buttons click or text renders), you combine Vitest with another library called <strong>Vue Test Utils</strong> to mount the component in a fake browser environment!</p>
+</body>
+</html>

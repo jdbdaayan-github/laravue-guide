@@ -1,0 +1,22 @@
+:root {
+    --vue-green: #42b883;
+    --vue-dark: #213547;
+    --bg: #ffffff;
+    --text: #333;
+}
+body {
+    font-family: -apple-system, sans-serif;
+    color: var(--text);
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+h1 { color: var(--vue-green); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+a.back-btn { display: inline-block; margin-bottom: 20px; color: var(--vue-green); text-decoration: none; font-weight: bold; }
+a.back-btn:hover { text-decoration: underline; }
+pre { background: #1a1a1a; color: #e6e6e6; padding: 20px; border-radius: 8px; overflow-x: auto; }
+code { font-family: Consolas, monospace; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+.menu-item { background: #f8f9fa; padding: 15px; border-radius: 6px; text-decoration: none; color: var(--vue-dark); font-weight: bold; border: 1px solid #ddd; }
+.menu-item:hover { border-color: var(--vue-green); color: var(--vue-green); background: #f0fdf4; }

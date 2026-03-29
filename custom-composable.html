@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Advanced Composables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Advanced Composables (Clean Code)</h1>
+    <p>As your app grows, your <code>&lt;script setup&gt;</code> will get messy. Move your logic into "Composables" to keep your components small and readable. This is the "Senior Developer" way of writing Vue.</p>
+
+<pre><code>&lt;!-- 1. Define logic in useAuth.js --&gt;
+import { ref } from 'vue'
+import axios from 'axios'
+
+export function useAuth() {
+    const user = ref(null)
+    const error = ref(null)
+
+    const login = async (credentials) => {
+        try {
+            const res = await axios.post('/login', credentials)
+            user.value = res.data
+        } catch (e) {
+            error.value = "Login Failed"
+        }
+    }
+
+    return { user, error, login }
+}
+
+&lt;!-- 2. Use it in your Login.vue component --&gt;
+&lt;script setup&gt;
+import { useAuth } from './composables/useAuth'
+const { user, error, login } = useAuth()
+&lt;/script&gt;</code></pre>
+</body>
+</html>

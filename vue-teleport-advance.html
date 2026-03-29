@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Advanced Portals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Advanced Teleport & Modals</h1>
+    <p>Sa Laravel projects, madalas tayong gumagamit ng <code>@stack</code> at <code>@push</code> sa Blade. Sa Vue, <code>&lt;Teleport&gt;</code> ang katapat niyan para ilabas ang HTML sa labas ng main app container.</p>
+
+<pre><code>&lt;!-- Sa iyong resources/views/app.blade.php --&gt;
+&lt;body&gt;
+    &lt;div id="app"&gt;&lt;/div&gt;
+    
+    &lt;!-- Dito "tele-teleport" ang mga modals para iwas Z-index issues --&gt;
+    &lt;div id="modal-container"&gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;!-- Sa iyong Vue Component --&gt;
+&lt;template&gt;
+  &lt;Teleport to="#modal-container"&gt;
+    &lt;div class="modal"&gt;
+        &lt;h1&gt;Sigurado ka na ba?&lt;/h1&gt;
+        &lt;button @click="delete"&gt;Oo, Delete na!&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/Teleport&gt;
+&lt;/template&gt;
+</code></pre>
+</body>
+</html>

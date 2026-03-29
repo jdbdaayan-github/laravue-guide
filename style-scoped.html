@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Scoped CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Scoped CSS (<code>&lt;style scoped&gt;</code>)</h1>
+    <p>In standard web development, if you write <code>h1 { color: red; }</code> in one CSS file, every <code>h1</code> on your entire website turns red. Vue fixes this with the <code>scoped</code> attribute.</p>
+    <p>When a <code>&lt;style&gt;</code> tag has the <code>scoped</code> attribute, its CSS will <strong>only apply to elements in the current component</strong>. Vue does this by automatically generating a unique data attribute (like <code>data-v-f3f3eg9</code>) for the HTML and CSS.</p>
+
+<pre><code>&lt;!-- WarningButton.vue --&gt;
+&lt;template&gt;
+  &lt;button class="btn"&gt;Delete Account&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;!-- The 'scoped' keyword is the magic here --&gt;
+&lt;style scoped&gt;
+/* This will ONLY affect the .btn class inside WarningButton.vue */
+/* It will NOT affect a .btn class in any other component! */
+.btn {
+  background-color: red;
+  color: white;
+  border-radius: 4px;
+}
+&lt;/style&gt;
+
+&lt;!-- 
+  Pro Tip: If you need to style a child component deeply from a scoped parent, 
+  you can use the :deep() pseudo-class. 
+  Example: :deep(.child-class) { color: blue; }
+--&gt;</code></pre>
+</body>
+</html>

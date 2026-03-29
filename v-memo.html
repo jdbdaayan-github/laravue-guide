@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - v-memo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>v-memo (Extreme Performance)</h1>
+    <p><code>v-memo</code> is a performance optimization tool. It tells Vue: <em>"Do NOT re-render this chunk of HTML unless these specific variables change."</em></p>
+    <p>You rarely need this, but if you are rendering a massive list of 10,000 items (using <code>v-for</code>) and only one item changes, <code>v-memo</code> stops Vue from accidentally recalculating all 10,000 items.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const selectedItemId = ref(2)
+const massiveList = ref([
+  { id: 1, name: 'Item 1' },
+  { id: 2, name: 'Item 2' },
+  /* ... 10,000 more items ... */
+])
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ul&gt;
+    &lt;!-- Without v-memo, changing selectedItemId might cause the whole list to re-evaluate --&gt;
+    &lt;!-- With v-memo, Vue ONLY updates the specific item that became selected/unselected --&gt;
+    &lt;li 
+      v-for="item in massiveList" 
+      :key="item.id"
+      v-memo="[item.id === selectedItemId]"
+      :class="{ active: item.id === selectedItemId }"
+    &gt;
+      {{ item.name }}
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

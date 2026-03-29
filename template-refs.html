@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Template Refs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Template Refs (Direct DOM Access)</h1>
+    <p>Normally in Vue, you let data changes update the HTML automatically. But sometimes, you need to grab the actual HTML element directly (for example, to force focus on an input box, or to use a third-party chart library).</p>
+    <p><strong>Rule:</strong> You create a <code>ref(null)</code> with the exact same name as the <code>ref="name"</code> attribute on your HTML tag.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref, onMounted } from 'vue'
+
+// 1. Create a ref with the value 'null'
+const myInputBox = ref(null)
+
+onMounted(() =&gt; {
+  // 3. Once the component loads, the ref connects to the HTML element!
+  // We can now call native JavaScript functions on it.
+  myInputBox.value.focus()
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- 2. Attach the ref to the HTML element --&gt;
+  &lt;input ref="myInputBox" placeholder="I will be focused instantly!" /&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

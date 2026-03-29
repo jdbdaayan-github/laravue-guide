@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - v-bind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>v-bind</h1>
+    <p>Connects an HTML attribute (like <code>src</code>, <code>class</code>, <code>href</code>, or <code>disabled</code>) directly to a Vue variable. It is used so often that almost everyone uses the shortcut: a single colon ( <strong><code>:</code></strong> ).</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const logoUrl = ref('https://vuejs.org/images/logo.png')
+const targetWebsite = ref('https://google.com')
+const isSubmitting = ref(true)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- Binds the src attribute to a variable --&gt;
+  &lt;img :src="logoUrl" alt="Vue Logo" /&gt;
+
+  &lt;!-- Binds the href attribute --&gt;
+  &lt;a :href="targetWebsite"&gt;Go to Search Engine&lt;/a&gt;
+
+  &lt;!-- Binds the disabled attribute to a boolean --&gt;
+  &lt;button :disabled="isSubmitting"&gt;Submit Form&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

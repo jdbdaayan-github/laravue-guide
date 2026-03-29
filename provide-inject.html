@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Provide / Inject</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Provide / Inject</h1>
+    <p>Solves the "Prop Drilling" problem. If you have a Parent component, and you need to pass data to a Child inside a Child inside a Child (3 levels deep), passing props is a nightmare. Instead, the top Parent <strong>Provides</strong> the data, and the deep Child <strong>Injects</strong> it directly.</p>
+
+<pre><code>&lt;!-- App.vue (The Top Level Parent) --&gt;
+&lt;script setup&gt;
+import { ref, provide } from 'vue'
+
+const currentTheme = ref('dark')
+
+// 1. Provide the data to the entire app. 
+// ('nameOfData', actualData)
+provide('theme', currentTheme)
+&lt;/script&gt;
+
+&lt;!-- DeepNestedChild.vue (Somewhere way down the tree) --&gt;
+&lt;script setup&gt;
+import { inject } from 'vue'
+
+// 2. Inject it directly without needing props!
+// ('nameOfData', 'fallbackValue')
+const theme = inject('theme', 'light')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div :class="theme"&gt;
+    Current theme is: {{ theme }}
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

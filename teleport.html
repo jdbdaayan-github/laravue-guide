@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Teleport</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Teleport</h1>
+    <p>Teleport allows you to write a component in one place, but render its HTML in a completely different part of the DOM. This is the absolute best way to build <strong>Modals, Popups, and Notifications</strong>, because it prevents CSS overflow issues by moving the HTML directly to the <code>&lt;body&gt;</code> tag.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const isModalOpen = ref(false)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="deep-nested-container"&gt;
+    &lt;button @click="isModalOpen = true"&gt;Open Modal&lt;/button&gt;
+
+    &lt;!-- The logic lives here, but the HTML teleports to the &lt;body&gt; --&gt;
+    &lt;Teleport to="body"&gt;
+      &lt;div v-if="isModalOpen" class="modal-overlay"&gt;
+        &lt;div class="modal-content"&gt;
+          &lt;h2&gt;Warning!&lt;/h2&gt;
+          &lt;button @click="isModalOpen = false"&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/Teleport&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

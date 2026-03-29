@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - API Resources</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Laravel API Resources (Data Cleaning)</h1>
+    <p>You should never send raw database rows directly to Vue. Why? Because you might accidentally leak sensitive info like <code>password_hash</code> or <code>internal_id</code>. Laravel API Resources act as a "filter" between your Database and your Vue frontend.</p>
+
+<pre><code>&lt;!-- 1. Laravel: Create the Resource --&gt;
+# php artisan make:resource UserResource
+
+public function toArray(Request $request): array
+{
+    return [
+        'id' => $this->id,
+        'fullName' => $this->first_name . ' ' . $this->last_name,
+        'email' => $this->email,
+        'joined' => $this->created_at->format('M Y'),
+        // Notice we EXCLUDE the password and internal flags!
+    ];
+}
+
+&lt;!-- 2. Vue: Usage --&gt;
+&lt;template&gt;
+  &lt;!-- Now Vue uses 'fullName' instead of 'first_name' --&gt;
+  &lt;p&gt;User: {{ user.fullName }}&lt;/p&gt;
+  &lt;p&gt;Member since: {{ user.joined }}&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

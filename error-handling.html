@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Error Handling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Error Handling (<code>onErrorCaptured</code>)</h1>
+    <p>In a large app, if a deep Child component throws a JavaScript error, it can crash the whole page. Vue gives you the <code>onErrorCaptured</code> lifecycle hook to catch errors from Child components before they ruin the user's experience.</p>
+
+<pre><code>&lt;!-- ErrorBoundary.vue (A wrapper to protect your app) --&gt;
+&lt;script setup&gt;
+import { ref, onErrorCaptured } from 'vue'
+
+const hasError = ref(false)
+const errorMessage = ref('')
+
+// This hook triggers if ANY child component inside the &lt;slot&gt; throws an error
+onErrorCaptured((err, instance, info) =&gt; {
+  hasError.value = true
+  errorMessage.value = err.message
+  
+  // Return false to stop the error from bubbling up further and crashing the app
+  return false 
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="hasError" class="error-screen"&gt;
+    &lt;h2&gt;Oops! Something went wrong.&lt;/h2&gt;
+    &lt;p&gt;{{ errorMessage }}&lt;/p&gt;
+    &lt;button @click="hasError = false"&gt;Try Again&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- If there is no error, show the normal child components --&gt;
+  &lt;slot v-else&gt;&lt;/slot&gt;
+&lt;/template&gt;
+
+&lt;!-- Usage in Parent.vue --&gt;
+&lt;!-- 
+&lt;ErrorBoundary&gt;
+  &lt;RiskyComponentThatMightCrash /&gt;
+&lt;/ErrorBoundary&gt; 
+--&gt;</code></pre>
+</body>
+</html>

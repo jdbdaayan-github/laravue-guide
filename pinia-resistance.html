@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Pinia Persistence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Pinia Persistence (Saving State)</h1>
+    <p>By default, if a user refreshes the browser, your Pinia store is wiped clean. To keep users logged in or keep items in a cart, you need to sync Pinia with <code>localStorage</code>. The easiest way is using the <strong>persistedstate</strong> plugin.</p>
+
+<pre><code>&lt;!-- 1. Install the plugin --&gt;
+# npm i pinia-plugin-persistedstate
+
+&lt;!-- 2. Enable it in your Store --&gt;
+import { defineStore } from 'pinia'
+
+export const useUserStore = defineStore('user', {
+  state: () => ({
+    token: null,
+    isLoggedIn: false
+  }),
+  // Just add this one line!
+  persist: true, 
+})
+
+&lt;!-- 
+Now, even if the user closes the browser and comes back tomorrow, 
+'isLoggedIn' will still be true because it's saved in the browser's memory.
+--&gt;</code></pre>
+</body>
+</html>

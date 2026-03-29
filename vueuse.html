@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - VueUse Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>VueUse (The Ultimate Utility Library)</h1>
+    <p><strong>VueUse</strong> is a massive collection of pre-made Vue Composables. Instead of writing complex JavaScript to track mouse movements, dark mode, local storage, or clicking outside a modal, you just import it from VueUse.</p>
+    <p>Install it via terminal: <code>npm i @vueuse/core</code></p>
+
+<pre><code>&lt;script setup&gt;
+// Examples of powerful one-liners provided by VueUse:
+import { 
+    useLocalStorage, 
+    useDark, 
+    useToggle, 
+    onClickOutside 
+} from '@vueuse/core'
+import { ref } from 'vue'
+
+// 1. Local Storage that is automatically reactive!
+// If they refresh the page, their cart is still there.
+const cart = useLocalStorage('shopping-cart', []) 
+
+// 2. Instant Dark Mode
+const isDark = useDark()
+const toggleDark = useToggle(isDark)
+
+// 3. Click Outside (Great for closing modals or dropdowns)
+const modalRef = ref(null)
+const isModalOpen = ref(true)
+
+onClickOutside(modalRef, () =&gt; {
+    isModalOpen.value = false // Closes modal if user clicks outside of it
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;button @click="toggleDark()"&gt;
+        Current Mode: {{ isDark ? 'Dark' : 'Light' }}
+    &lt;/button&gt;
+
+    &lt;div v-if="isModalOpen" ref="modalRef" class="modal"&gt;
+        I will close if you click anywhere outside of this box!
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.modal { padding: 50px; background: #eee; border: 2px solid #ccc; }
+&lt;/style&gt;</code></pre>
+</body>
+</html>

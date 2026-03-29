@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - defineProps()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>defineProps()</h1>
+    <p>Used by a <strong>Child</strong> component to receive data passed down to it from a <strong>Parent</strong> component. This allows you to create reusable components (like a button or a card) that display different information.</p>
+    <p><strong>Rule:</strong> You do NOT need to import <code>defineProps</code>. It is a built-in macro in <code>&lt;script setup&gt;</code>.</p>
+
+<pre><code>&lt;!-- ChildComponent.vue --&gt;
+&lt;script setup&gt;
+// Define what variables this component expects to receive
+const props = defineProps({
+  title: String,
+  price: Number
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="product-card"&gt;
+    &lt;h3&gt;{{ title }}&lt;/h3&gt;
+    &lt;p&gt;Cost: ${{ price }}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;!-- Parent.vue --&gt;
+&lt;template&gt;
+  &lt;!-- Passing data DOWN to the child --&gt;
+  &lt;ChildComponent title="Coffee Mug" :price="12.99" /&gt;
+  &lt;ChildComponent title="T-Shirt" :price="25.00" /&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

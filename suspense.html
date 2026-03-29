@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Suspense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Suspense (Async Loading)</h1>
+    <p><em>Note: This is an experimental, but highly useful Vue feature.</em></p>
+    <p>If you have a component that needs to fetch data from a database <em>before</em> it can render (using top-level <code>await</code>), <code>&lt;Suspense&gt;</code> allows the Parent component to show a fallback "Loading..." screen automatically until the Child is ready.</p>
+
+<pre><code>&lt;!-- UserProfile.vue (Child Component) --&gt;
+&lt;script setup&gt;
+// Top-level await! The component halts here until the data is fetched.
+const response = await fetch('/api/user/1')
+const user = await response.json()
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;div&gt;{{ user.name }}&lt;/div&gt;
+&lt;/template&gt;
+
+&lt;!-- App.vue (Parent Component) --&gt;
+&lt;template&gt;
+  &lt;Suspense&gt;
+    &lt;!-- #default is what shows when it is fully loaded --&gt;
+    &lt;template #default&gt;
+      &lt;UserProfile /&gt;
+    &lt;/template&gt;
+
+    &lt;!-- #fallback is what shows WHILE it is loading --&gt;
+    &lt;template #fallback&gt;
+      &lt;p&gt;Loading user profile... Please wait.&lt;/p&gt;
+    &lt;/template&gt;
+  &lt;/Suspense&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

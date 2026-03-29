@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Environment Variables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Environment Variables (<code>.env</code>)</h1>
+    <p>When you connect to a database like Firebase or Stripe, they give you API Keys. <strong>Never hardcode secret keys directly into your Vue files!</strong> If you upload that code to GitHub, hackers will steal your keys.</p>
+    <p>Instead, Vite uses Environment Variables. You create a file named exactly <code>.env</code> in the root of your project folder (next to package.json).</p>
+
+<pre><code>&lt;!-- 1. Inside your .env file --&gt;
+# Variables MUST start with VITE_ to be visible in your Vue code!
+VITE_SUPABASE_URL="https://your-project.supabase.co"
+VITE_API_KEY="super-secret-key-12345"
+
+
+&lt;!-- 2. Inside your Vue Component or JS file --&gt;
+&lt;script setup&gt;
+// You access them using the import.meta.env object
+const dbUrl = import.meta.env.VITE_SUPABASE_URL
+const apiKey = import.meta.env.VITE_API_KEY
+
+async function connectToDatabase() {
+  const response = await fetch(`${dbUrl}/users`, {
+    headers: { 'Authorization': `Bearer ${apiKey}` }
+  })
+}
+&lt;/script&gt;</code></pre>
+
+    <p><strong>Crucial Step:</strong> Always make sure your <code>.env</code> file is listed inside your <code>.gitignore</code> file so it never gets uploaded to GitHub!</p>
+</body>
+</html>

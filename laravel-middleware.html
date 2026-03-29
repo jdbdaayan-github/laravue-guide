@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - Middleware</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Middleware & Route Protection</h1>
+    <p>Hindi lahat ng user ay dapat makakita ng lahat ng pages. Sa Laravel + Vue, ginagamit natin ang Middleware para harangin ang mga hindi authorized na users bago pa man mag-load ang Vue component.</p>
+
+<pre><code>&lt;!-- 1. Laravel: Protect the Route (routes/web.php) --&gt;
+use App\Http\Controllers\AdminController;
+
+// Ang 'auth' middleware ay sinisiguro na logged in ang user
+// Ang 'can:access-admin' ay sinisiguro na may permission siya
+Route::get('/admin', [AdminController::class, 'index'])
+    ->middleware(['auth', 'can:access-admin']);
+
+
+&lt;!-- 2. Vue: Client-side Protection (router.js) --&gt;
+router.beforeEach((to, from, next) =&gt; {
+    const isAdmin = useAuthStore().user.isAdmin;
+
+    if (to.meta.requiresAdmin && !isAdmin) {
+        // Ibaling ang user sa login page kung hindi siya admin
+        next({ name: 'login' });
+    } else {
+        next();
+    }
+})
+</code></pre>
+
+    <div style="background: #fff3cd; padding: 15px; border-radius: 6px;">
+        <strong>Pro-Tip:</strong> Laging tandaan na ang security ay dapat nasa <strong>Backend (Laravel)</strong>. Kahit itago mo ang button sa Vue, pwedeng i-bypass 'yan ng hacker. Ang Middleware sa Laravel ang huling depensa.
+    </div>
+</body>
+</html>

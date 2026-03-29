@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Vite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Vite (The Build Tool)</h1>
+    <p>Browsers do not understand <code>.vue</code> files. They only understand standard HTML, CSS, and JS. <strong>Vite</strong> (French for "quick", pronounced "veet") is the official build tool that takes your Vue code, compiles it, and serves it to the browser lightning fast.</p>
+    
+    <h2>How to start a new Vue project with Vite:</h2>
+    <p>Open your computer's terminal (Command Prompt / Mac Terminal) and run this exact command:</p>
+
+<pre><code># 1. Start the project wizard
+npm create vue@latest
+
+# 2. You will be prompted to name your project and select features
+# (You can usually select 'No' to everything for a basic project, except Vue Router if you need pages)
+
+# 3. Enter your new project folder
+cd your-project-name
+
+# 4. Install all the necessary dependencies
+npm install
+
+# 5. Start the local development server!
+npm run dev
+</code></pre>
+
+    <p>When you are completely finished building your app and want to put it on the internet, you run <code>npm run build</code>. Vite will crush your code into tiny, optimized vanilla JS/CSS files in a folder called <code>dist</code>, ready to be uploaded to a server.</p>
+</body>
+</html>

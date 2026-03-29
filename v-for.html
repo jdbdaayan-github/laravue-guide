@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - v-for</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>v-for</h1>
+    <p>Loops through an Array or Object and duplicates the HTML element for every item inside it. You use this to build lists, tables, and product grids.</p>
+    <p><strong>Rule:</strong> You must always attach a unique <code>:key</code> attribute so Vue can track individual items if they are deleted or reordered.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const tasks = ref([
+  { id: 1, title: 'Learn Vue' },
+  { id: 2, title: 'Build Documentation' },
+  { id: 3, title: 'Get Coffee' }
+])
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ul&gt;
+    &lt;!-- Loops 3 times, creating 3 &lt;li&gt; elements --&gt;
+    &lt;li v-for="task in tasks" :key="task.id"&gt;
+      Task #{{ task.id }}: {{ task.title }}
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

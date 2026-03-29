@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - API Forms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Submitting Forms to Laravel API</h1>
+    <p>When you submit data to a Laravel API using Axios, Laravel might reject it if it fails validation (e.g., email is required). Laravel returns a <strong>422 Unprocessable Entity</strong> error along with the validation messages. Here is how you catch and display them in Vue.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import axios from 'axios'
+
+const form = ref({
+    email: '',
+    password: ''
+})
+
+const errors = ref({}) // Stores Laravel's error messages
+const isSubmitting = ref(false)
+
+async function submitForm() {
+    isSubmitting.value = true
+    errors.value = {} // Clear old errors
+
+    try {
+        // IMPORTANT: If using Sanctum, you must fetch the CSRF cookie first!
+        await axios.get('/sanctum/csrf-cookie')
+        
+        const response = await axios.post('/api/login', form.value)
+        alert('Login Successful!')
+        
+    } catch (error) {
+        // Check if Laravel threw a 422 Validation Error
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            alert('Something went wrong!')
+        }
+    } finally {
+        isSubmitting.value = false
+    }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @submit.prevent="submitForm"&gt;
+    &lt;div&gt;
+      &lt;label&gt;Email:&lt;/label&gt;
+      &lt;input v-model="form.email" type="email"&gt;
+      &lt;!-- Display the specific error for 'email' --&gt;
+      &lt;span v-if="errors.email" style="color: red;"&gt;{{ errors.email[0] }}&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+      &lt;label&gt;Password:&lt;/label&gt;
+      &lt;input v-model="form.password" type="password"&gt;
+      &lt;span v-if="errors.password" style="color: red;"&gt;{{ errors.password[0] }}&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;button type="submit" :disabled="isSubmitting"&gt;Login&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

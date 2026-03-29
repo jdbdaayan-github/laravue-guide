@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - v-bind in CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>v-bind in CSS (State-Driven CSS)</h1>
+    <p>This is one of the coolest hidden features of Vue 3. You can actually inject your JavaScript variables directly into your <code>&lt;style&gt;</code> block using <code>v-bind()</code>.</p>
+    <p>This means you don't need to write messy inline styles (<code>:style="{ color: themeColor }"</code>) in your HTML anymore.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const themeColor = ref('purple')
+const boxSize = ref('200px')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="dynamic-box"&gt;
+    I change based on JavaScript variables!
+  &lt;/div&gt;
+
+  &lt;button @click="themeColor = 'green'"&gt;Make Green&lt;/button&gt;
+  &lt;button @click="boxSize = '400px'"&gt;Make Bigger&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.dynamic-box {
+  /* Using v-bind inside CSS! Vue handles the CSS variables under the hood. */
+  background-color: v-bind(themeColor);
+  width: v-bind(boxSize);
+  height: 100px;
+  color: white;
+  transition: all 0.3s ease;
+}
+&lt;/style&gt;</code></pre>
+</body>
+</html>

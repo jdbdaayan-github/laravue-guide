@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - ref()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>ref()</h1>
+    <p>Used to create a reactive variable for primitive data types (Strings, Numbers, Booleans).</p>
+    <p><strong>Rule:</strong> You MUST use <code>.value</code> to read or change it inside the JS. You do NOT use <code>.value</code> in the HTML.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const count = ref(0) // Create variable
+
+function addOne() {
+  count.value++ // Update using .value
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="addOne"&gt;Count is: {{ count }}&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+</body>
+</html>

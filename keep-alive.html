@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - KeepAlive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>KeepAlive (Component Caching)</h1>
+    <p>Normally, when you switch between components (like clicking different tabs), Vue destroys the old component and creates the new one from scratch. This means any data the user typed in gets lost. Wrapping them in <code>&lt;KeepAlive&gt;</code> tells Vue to cache them in memory instead!</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import TabOne from './TabOne.vue'
+import TabTwo from './TabTwo.vue'
+
+const currentTab = ref('TabOne')
+const tabs = { TabOne, TabTwo }
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="currentTab = 'TabOne'"&gt;Tab 1&lt;/button&gt;
+  &lt;button @click="currentTab = 'TabTwo'"&gt;Tab 2&lt;/button&gt;
+
+  &lt;!-- Without KeepAlive, switching tabs erases the component's state. --&gt;
+  &lt;!-- With KeepAlive, switching back restores exactly where you left off! --&gt;
+  &lt;KeepAlive&gt;
+    &lt;component :is="tabs[currentTab]"&gt;&lt;/component&gt;
+  &lt;/KeepAlive&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

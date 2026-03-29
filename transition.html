@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Transitions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Transitions</h1>
+    <p>The <code>&lt;Transition&gt;</code> component automatically applies CSS classes to an element when it is added or removed from the screen (using <code>v-if</code> or <code>v-show</code>). You just wrap the element and write the CSS!</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+const showText = ref(true)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="showText = !showText"&gt;Toggle Fade&lt;/button&gt;
+
+  &lt;!-- Give the transition a name --&gt;
+  &lt;Transition name="fade"&gt;
+    &lt;p v-if="showText"&gt;I will fade in and out!&lt;/p&gt;
+  &lt;/Transition&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+/* Vue automatically adds these classes based on your transition 'name' */
+
+/* Starting state of enter & ending state of leave */
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* The actual animation duration and type */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+&lt;/style&gt;</code></pre>
+</body>
+</html>

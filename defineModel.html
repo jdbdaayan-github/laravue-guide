@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - defineModel()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>defineModel() <span style="font-size: 0.5em; background: var(--vue-green); color: white; padding: 3px 8px; border-radius: 12px; vertical-align: middle;">Vue 3.4+</span></h1>
+    <p>Before Vue 3.4, if you wanted to create a custom input component (like a custom text box) that worked with <code>v-model</code>, you had to manually declare a <code>modelValue</code> prop and emit an <code>update:modelValue</code> event. It was annoying.</p>
+    <p><code>defineModel()</code> does all of that for you in a single line of code. It is now the absolute best way to handle two-way data binding between parents and children.</p>
+
+<pre><code>&lt;!-- CustomInput.vue (Child Component) --&gt;
+&lt;script setup&gt;
+// 1. This magically creates a prop AND an emit for you!
+const myModel = defineModel()
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- 2. Bind it directly to the native HTML input --&gt;
+  &lt;input v-model="myModel" placeholder="Type here..." /&gt;
+&lt;/template&gt;
+
+
+&lt;!-- Parent.vue --&gt;
+&lt;script setup&gt;
+import { ref } from 'vue'
+import CustomInput from './CustomInput.vue'
+
+const searchQuery = ref('')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- 3. Use v-model on your custom component! --&gt;
+  &lt;CustomInput v-model="searchQuery" /&gt;
+  &lt;p&gt;You are searching for: {{ searchQuery }}&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

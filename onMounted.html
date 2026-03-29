@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - onMounted()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>onMounted()</h1>
+    <p>A lifecycle hook that runs the exact moment your component is fully loaded and visible on the screen. This is where you make API calls to fetch data.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref, onMounted } from 'vue'
+
+const data = ref(null)
+
+onMounted(async () =&gt; {
+  // Runs immediately when the component loads
+  const response = await fetch('https://api.example.com/data')
+  data.value = await response.json()
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="data"&gt;{{ data.title }}&lt;/div&gt;
+  &lt;div v-else&gt;Loading...&lt;/div&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

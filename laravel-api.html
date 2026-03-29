@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - API Approach</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Laravel API + Vue SPA</h1>
+    <p>In this architecture, Laravel handles the database and outputs JSON. Vue fetches that JSON and displays it. This is great if you plan to build a mobile app later, because your mobile app can use the exact same Laravel API!</p>
+
+<pre><code>&lt;!-- 1. Laravel: Define the Route (routes/api.php) --&gt;
+use App\Models\User;
+
+Route::get('/users', function () {
+    // Laravel automatically converts Eloquent collections to JSON!
+    return User::all(); 
+});
+
+&lt;!-- 2. Vue: Fetch the Data (UserList.vue) --&gt;
+&lt;script setup&gt;
+import { ref, onMounted } from 'vue'
+import axios from 'axios'
+
+const users = ref([])
+
+onMounted(async () =&gt; {
+    try {
+        // Fetch from the Laravel API route
+        // (Assuming Vue and Laravel are running on the same domain)
+        const response = await axios.get('/api/users')
+        users.value = response.data
+    } catch (error) {
+        console.error("Error fetching users:", error)
+    }
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h3&gt;Users from Laravel Database:&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li v-for="user in users" :key="user.id"&gt;{{ user.name }}&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</code></pre>
+
+    <p><strong>Note on Authentication:</strong> If you use this approach, you will need to use <strong>Laravel Sanctum</strong> to handle logins and secure your API routes so only authenticated Vue users can fetch data.</p>
+</body>
+</html>

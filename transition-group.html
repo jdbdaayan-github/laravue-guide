@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Transition Group</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>TransitionGroup (List Animations)</h1>
+    <p>You already learned <code>&lt;Transition&gt;</code> for single elements. But what if you have a <code>v-for</code> list, and you want items to slide smoothly when they are added, deleted, or sorted? You use <code>&lt;TransitionGroup&gt;</code>.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const items = ref([1, 2, 3, 4, 5])
+let nextNum = 6
+
+function addItem() {
+  // Insert a random number at a random position
+  const randomIndex = Math.floor(Math.random() * items.value.length)
+  items.value.splice(randomIndex, 0, nextNum++)
+}
+
+function removeItem(index) {
+  items.value.splice(index, 1)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="addItem"&gt;Add Random Item&lt;/button&gt;
+
+  &lt;!-- tag="ul" tells Vue to render this wrapper as a &lt;ul&gt; element --&gt;
+  &lt;TransitionGroup name="list" tag="ul"&gt;
+    &lt;li v-for="(item, index) in items" :key="item" @click="removeItem(index)"&gt;
+      Item #{{ item }} (Click to remove)
+    &lt;/li&gt;
+  &lt;/TransitionGroup&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+/* The animations */
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.5s ease;
+}
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+/* Magic class that animates items shuffling around! */
+.list-move {
+  transition: transform 0.5s ease;
+}
+&lt;/style&gt;</code></pre>
+</body>
+</html>

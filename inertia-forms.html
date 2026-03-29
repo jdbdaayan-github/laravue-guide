@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - Inertia Forms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Inertia.js Forms (<code>useForm</code>)</h1>
+    <p>If you are using Inertia.js, you DO NOT need to manually catch 422 errors or manage loading states like in the API approach. Inertia provides a magical <code>useForm</code> helper that does all of the heavy lifting for you automatically.</p>
+
+<pre><code>&lt;script setup&gt;
+import { useForm } from '@inertiajs/vue3'
+
+// 1. Initialize the form with your default fields
+const form = useForm({
+    name: '',
+    email: '',
+    password: '',
+})
+
+// 2. Submit it to your Laravel Route
+function submit() {
+    // .post() automatically handles CSRF, loading states, and validation errors!
+    form.post('/users', {
+        onSuccess: () =&gt; form.reset('password'), // Clear password on success
+    })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @submit.prevent="submit"&gt;
+    &lt;div&gt;
+      &lt;input v-model="form.name" type="text" placeholder="Name"&gt;
+      &lt;!-- Inertia automatically populates form.errors from Laravel! --&gt;
+      &lt;div v-if="form.errors.name" class="error"&gt;{{ form.errors.name }}&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+      &lt;input v-model="form.email" type="email" placeholder="Email"&gt;
+      &lt;div v-if="form.errors.email" class="error"&gt;{{ form.errors.email }}&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- form.processing is true while Laravel is thinking --&gt;
+    &lt;button type="submit" :disabled="form.processing"&gt;
+        {{ form.processing ? 'Saving...' : 'Create User' }}
+    &lt;/button&gt;
+  &lt;/form&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.error { color: red; font-size: 0.8em; margin-top: 5px; }
+&lt;/style&gt;</code></pre>
+</body>
+</html>

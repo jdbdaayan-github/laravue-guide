@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - v-if & v-show</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>v-if & v-show</h1>
+    <p>Both conditionally hide or show an element based on a true/false variable, but they do it differently under the hood.</p>
+    <ul>
+        <li><strong>v-if:</strong> Completely DESTROYS the HTML element from the browser. Great for initial load performance if an element shouldn't be there.</li>
+        <li><strong>v-show:</strong> Just hides it using CSS (<code>display: none</code>). Better if you toggle the element very rapidly (like opening and closing a dropdown menu).</li>
+    </ul>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const isUserLoggedIn = ref(true)
+const isMenuOpen = ref(false)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- v-if completely removes the element --&gt;
+  &lt;div v-if="isUserLoggedIn"&gt;Welcome to your Dashboard!&lt;/div&gt;
+  &lt;div v-else&gt;Please log in to continue.&lt;/div&gt;
+
+  &lt;!-- v-show just toggles CSS display --&gt;
+  &lt;button @click="isMenuOpen = !isMenuOpen"&gt;Toggle Menu&lt;/button&gt;
+  &lt;ul v-show="isMenuOpen"&gt;
+    &lt;li&gt;Profile settings&lt;/li&gt;
+    &lt;li&gt;Log out&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

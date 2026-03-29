@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - Real-time</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Real-time Apps (Laravel Reverb + Echo)</h1>
+    <p>Gusto mo ba ng notification na lumalabas agad nang hindi nag-rerefresh ang page? O kaya ay Real-time Chat? Sa Laravel 11, mayroon tayong <strong>Laravel Reverb</strong> (WebSockets).</p>
+
+<pre><code>&lt;!-- 1. Laravel: Broadcast an Event --&gt;
+// php artisan make:event MessageSent
+public function broadcastOn() {
+    return new PrivateChannel('chat.' . $this->receiverId);
+}
+
+&lt;!-- 2. Vue: Listen for the Event (using Laravel Echo) --&gt;
+&lt;script setup&gt;
+import { onMounted, ref } from 'vue'
+
+const notifications = ref([])
+
+onMounted(() =&gt; {
+    // Makinig sa 'orders' channel
+    window.Echo.channel('orders')
+        .listen('OrderPlaced', (e) =&gt; {
+            console.log('May bagong order!', e.order);
+            notifications.value.push(e.order);
+        });
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="toast" v-for="note in notifications"&gt;
+    New Order: #{{ note.id }}
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+</body>
+</html>

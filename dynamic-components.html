@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Dynamic Components</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Dynamic Components (<code>&lt;component :is&gt;</code>)</h1>
+    <p>Sometimes you don't know which component to display until the user clicks something. Instead of writing a massive block of <code>v-if</code> and <code>v-else-if</code> statements, Vue gives you the <code>&lt;component&gt;</code> tag. It magically morphs into whatever component you tell it to be.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import DashboardHome from './DashboardHome.vue'
+import DashboardSettings from './DashboardSettings.vue'
+import DashboardProfile from './DashboardProfile.vue'
+
+// Store the actual component in a ref!
+const currentView = ref(DashboardHome)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;nav&gt;
+    &lt;!-- Change the ref variable to the component you want to load --&gt;
+    &lt;button @click="currentView = DashboardHome"&gt;Home&lt;/button&gt;
+    &lt;button @click="currentView = DashboardSettings"&gt;Settings&lt;/button&gt;
+    &lt;button @click="currentView = DashboardProfile"&gt;Profile&lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;!-- The magic happens here. This tag turns into whatever currentView is! --&gt;
+    &lt;component :is="currentView"&gt;&lt;/component&gt;
+  &lt;/main&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

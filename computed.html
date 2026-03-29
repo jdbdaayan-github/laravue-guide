@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - computed()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>computed()</h1>
+    <p>Calculates a new value based on existing reactive variables. It <strong>caches</strong> the result, meaning it only recalculates if the variables it relies on actually change. This makes your app incredibly fast.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref, computed } from 'vue'
+
+const items = ref([10, 20, 30])
+
+// Automatically calculates the total.
+// Only re-runs if the 'items' array changes!
+const totalCartPrice = computed(() =&gt; {
+  return items.value.reduce((sum, item) =&gt; sum + item, 0)
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;h3&gt;Cart Items: {{ items.length }}&lt;/h3&gt;
+    &lt;h3&gt;Total to pay: ${{ totalCartPrice }}&lt;/h3&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

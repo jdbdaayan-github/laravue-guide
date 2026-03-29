@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - Inertia.js</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Inertia.js (The Modern Monolith)</h1>
+    <p>Building APIs can be exhausting. You have to manage endpoints, JSON serialization, and complicated state management (like Pinia). <strong>Inertia.js acts as the glue between Laravel and Vue, completely eliminating the need to write an API.</strong></p>
+    <p>With Inertia, your Laravel Controllers pass data <em>directly</em> to your Vue components as standard Props!</p>
+
+<pre><code>&lt;!-- 1. Laravel Controller (UserController.php) --&gt;
+use App\Models\User;
+use Inertia\Inertia;
+
+class UserController extends Controller
+{
+    public function index()
+    {
+        // Instead of returning a Blade view, we return an Inertia view (Vue component)
+        // and pass the database data directly to it!
+        return Inertia::render('Users/Index', [
+            'users' =&gt; User::all()
+        ]);
+    }
+}
+
+&lt;!-- 2. Vue Component (resources/js/Pages/Users/Index.vue) --&gt;
+&lt;script setup&gt;
+import { Head, Link } from '@inertiajs/vue3'
+
+// We receive the data straight from the Laravel Controller using defineProps!
+// No axios, no fetch(), no loading states!
+defineProps({
+  users: Array
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;Head title="User List" /&gt; &lt;!-- Inertia lets you set meta titles easily --&gt;
+
+  &lt;div&gt;
+    &lt;h1&gt;All Users&lt;/h1&gt;
+    &lt;ul&gt;
+      &lt;li v-for="user in users" :key="user.id"&gt;
+        {{ user.name }} ({{ user.email }})
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;!-- Use Inertia's Link tag instead of &lt;a&gt; for instant SPA page loads --&gt;
+    &lt;Link href="/dashboard"&gt;Back to Dashboard&lt;/Link&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+    <p><strong>Pro Tip:</strong> If you want to start a brand new project with Laravel, Vue, and Inertia completely pre-configured (along with login, registration, and password resets), run this in your terminal: <br><code>composer require laravel/breeze --dev</code><br> followed by <br><code>php artisan breeze:install vue</code>.</p>
+</body>
+</html>

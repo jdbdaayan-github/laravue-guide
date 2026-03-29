@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - reactive()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>reactive()</h1>
+    <p>Used to create a reactive variable specifically for <strong>Objects</strong> and <strong>Arrays</strong>. It makes every nested property inside the object reactive automatically.</p>
+    <p><strong>Rule:</strong> Unlike <code>ref()</code>, you DO NOT use <code>.value</code>. You just access the properties directly.</p>
+
+<pre><code>&lt;script setup&gt;
+import { reactive } from 'vue'
+
+// Create a reactive object
+const user = reactive({
+  name: 'Alice',
+  age: 25,
+  role: 'Admin'
+})
+
+function haveBirthday() {
+  user.age++ // No .value needed!
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h2&gt;{{ user.name }} is {{ user.age }} years old.&lt;/h2&gt;
+  &lt;button @click="haveBirthday"&gt;Celebrate Birthday&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

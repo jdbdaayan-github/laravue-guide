@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - defineEmits()</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>defineEmits()</h1>
+    <p>Used by a <strong>Child</strong> component to trigger custom events and send data UP to the <strong>Parent</strong> component. This is how a child tells the parent that something happened (like a button click).</p>
+
+<pre><code>&lt;!-- DeleteButton.vue (Child) --&gt;
+&lt;script setup&gt;
+// 1. Declare the names of the custom events
+const emit = defineEmits(['deleteItem'])
+
+function handleClick() {
+  // 2. Trigger the event, and pass data (e.g., ID: 99) UP to parent
+  emit('deleteItem', 99)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="handleClick"&gt;Delete Product&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;!-- Parent.vue --&gt;
+&lt;template&gt;
+  &lt;!-- 3. Listen for the custom event using '@' --&gt;
+  &lt;DeleteButton @deleteItem="removeProductFromDatabase" /&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

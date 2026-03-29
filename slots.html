@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Slots</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Slots (<code>&lt;slot&gt;</code>)</h1>
+    <p>Slots allow a Parent component to inject raw HTML directly into the middle of a Child component. This is perfect for creating wrapper components, like a generic "Card" or "Button" where the Parent decides what text or icons go inside.</p>
+
+<pre><code>&lt;!-- FancyCard.vue (Child Component) --&gt;
+&lt;template&gt;
+  &lt;div class="card-wrapper"&gt;
+    &lt;h2&gt;Card Title&lt;/h2&gt;
+    
+    &lt;!-- The parent's HTML will be injected exactly here --&gt;
+    &lt;slot&gt;Default fallback text if parent provides nothing&lt;/slot&gt;
+    
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;!-- Parent.vue --&gt;
+&lt;template&gt;
+  &lt;FancyCard&gt;
+    &lt;!-- Everything inside these tags replaces the &lt;slot&gt; in the child --&gt;
+    &lt;p&gt;This is my custom text!&lt;/p&gt;
+    &lt;button&gt;Click Me&lt;/button&gt;
+  &lt;/FancyCard&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Deployment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Deployment (Getting it on the Internet)</h1>
+    <p>The easiest, fastest, and most professional way to host a Vue application for free is using a service like <strong>Vercel</strong> or <strong>Netlify</strong>. They link directly to your GitHub repository and automatically update your live website every time you push new code.</p>
+
+    <h2>The Vercel Deployment Steps:</h2>
+    <ol>
+        <li><strong>Push to GitHub:</strong> Make sure your finished Vue project is pushed to a repository on your GitHub account.</li>
+        <li><strong>Create a Vercel Account:</strong> Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and log in with your GitHub account.</li>
+        <li><strong>Add New Project:</strong> Click "Add New..." -> "Project".</li>
+        <li><strong>Import Repository:</strong> Find your Vue repository in the list and click "Import".</li>
+        <li><strong>Configure Build Settings:</strong> Vercel is smart enough to detect that you are using Vite and Vue. It will automatically set the Build Command to <code>npm run build</code> and the Output Directory to <code>dist</code>.</li>
+        <li><strong>Add Environment Variables:</strong> If you used a <code>.env</code> file for API keys, copy and paste those exact keys into the "Environment Variables" section in Vercel.</li>
+        <li><strong>Click Deploy!</strong></li>
+    </ol>
+
+    <p>In about 60 seconds, Vercel will give you a live URL (like <code>your-app.vercel.app</code>). Every time you type <code>git push</code> in the future, Vercel will automatically rebuild your site in the background!</p>
+</body>
+</html>

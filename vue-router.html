@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Vue Router</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Vue Router</h1>
+    <p>Vue Router is the official routing library for Vue. It maps your components to specific URLs (like <code>/about</code> or <code>/contact</code>). When a user clicks a link, Vue Router swaps out the component instantly without reloading the browser page.</p>
+
+    <p>There are three steps to using it: defining the routes, injecting them into your app, and displaying them using special tags.</p>
+
+<pre><code>&lt;!-- 1. Define your routes (router.js) --&gt;
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from './HomeView.vue'
+import AboutView from './AboutView.vue'
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', component: HomeView },
+    { path: '/about', component: AboutView }
+  ]
+})
+
+export default router
+
+&lt;!-- 2. Tell your app to use it (main.js) --&gt;
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router.js'
+
+const app = createApp(App)
+app.use(router) // Inject the router
+app.mount('#app')
+
+&lt;!-- 3. Use special tags in your HTML (App.vue) --&gt;
+&lt;template&gt;
+  &lt;nav&gt;
+    &lt;!-- router-link is the Vue version of an &lt;a&gt; tag --&gt;
+    &lt;router-link to="/"&gt;Home&lt;/router-link&gt;
+    &lt;router-link to="/about"&gt;About&lt;/router-link&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;!-- router-view is the invisible box where the pages load --&gt;
+    &lt;router-view&gt;&lt;/router-view&gt;
+  &lt;/main&gt;
+&lt;/template&gt;</code></pre>
+
+    <h2>Dynamic Routing</h2>
+    <p>You can also pass variables in the URL, like <code>/user/123</code>. You do this by adding a colon in your route path (<code>path: '/user/:id'</code>) and accessing it in your component using <code>useRoute()</code>.</p>
+</body>
+</html>

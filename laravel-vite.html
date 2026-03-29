@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue & Laravel - Setup via Vite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Setting up Vue in Laravel (Vite)</h1>
+    <p>Modern Laravel uses Vite. To add Vue to a fresh Laravel project, you just need to install the Vue plugin and update a couple of files.</p>
+
+<pre><code>&lt;!-- 1. Install Vue and the Vite plugin via Terminal --&gt;
+npm install vue @vitejs/plugin-vue
+
+&lt;!-- 2. Update vite.config.js in your Laravel root --&gt;
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue'; // Import the plugin
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+        vue(), // Add the plugin here!
+    ],
+});
+
+&lt;!-- 3. Update resources/js/app.js to mount Vue --&gt;
+import { createApp } from 'vue';
+import App from './components/App.vue'; // Your main component
+
+createApp(App).mount('#app');
+
+&lt;!-- 4. Inject Vite into your Laravel Blade file (resources/views/welcome.blade.php) --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="app"&gt;&lt;/div&gt; &lt;!-- Vue will take over this div! --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</body>
+</html>

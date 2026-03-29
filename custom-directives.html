@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue - Custom Directives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+    
+    <h1>Custom Directives</h1>
+    <p>Vue gives you built-in directives like <code>v-if</code> and <code>v-model</code>, but you can actually build your own! In <code>&lt;script setup&gt;</code>, any camelCase variable that starts with <code>v</code> can be used as a directive in your template.</p>
+    <p>This is perfect for reusable DOM manipulations, like automatically focusing an input when the page loads.</p>
+
+<pre><code>&lt;script setup&gt;
+// The variable MUST start with 'v' 
+const vFocus = {
+  // This hook runs when the element is inserted into the DOM
+  mounted: (el) =&gt; {
+    // 'el' is the raw HTML element
+    el.focus()
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;When you load this page, the input below is automatically selected!&lt;/p&gt;
+  
+  &lt;!-- Just use the directive name (kebab-case in HTML) --&gt;
+  &lt;input v-focus placeholder="I have focus instantly!" /&gt;
+&lt;/template&gt;</code></pre>
+</body>
+</html>
